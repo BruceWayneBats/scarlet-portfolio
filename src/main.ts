@@ -13,7 +13,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import { initScanField } from './lib/scanfield';
 import { initSignal } from './lib/signal';
-import { initRepoFeed } from './lib/repos';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -31,11 +30,6 @@ if (scanCanvas) initScanField(scanCanvas);
 
 const signalCanvas = $<HTMLCanvasElement>('[data-signal]');
 if (signalCanvas) initSignal(signalCanvas);
-
-const feedList = $('[data-feed="list"]');
-const feedStatus = $('[data-feed="status"]');
-const feedBox = $('.feed');
-if (feedList && feedStatus && feedBox) initRepoFeed(feedList, feedStatus, feedBox);
 
 /* ── HUD ─────────────────────────────────────────────────────────────── */
 
@@ -107,15 +101,14 @@ const boot = (): void => {
   if (reduced) {
     gsap.set(lines, { yPercent: 0 });
     gsap.set(['.eyebrow', '.hero__lead', '.hero__actions', '.readout'], { opacity: 1, y: 0 });
-    gsap.set('.readout__cell', { opacity: 1, y: 0 });
-    hero?.classList.add('is-lit');
+    gsap.set('.readout__cell', { opacity: 1, y: 0 });    hero?.classList.add('is-lit');
     hud?.classList.add('is-ready');
     if (hudState) hudState.textContent = 'ГОТОВО';
     return;
   }
 
   gsap.set(lines, { yPercent: 110 });
-  gsap.set(['.eyebrow', '.hero__lead', '.hero__actions', '.readout'], { opacity: 0, y: 20 });
+  gsap.set(['.eyebrow', '.hero__lead', '.hero__actions'], { opacity: 0, y: 20 });
   gsap.set('.readout__cell', { opacity: 0, y: 16 });
 
   const tl = gsap.timeline({ delay: 0.25, defaults: { ease: 'power4.out' } });
