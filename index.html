@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scarlet — биомедицинский инженер и разработчик интерфейсов</title>
+    <meta
+      name="description"
+      content="Портфолио Scarlet: сайты для клиник, каталоги с админкой, сервисы с онлайн-записью. Astro, React, Next.js, GSAP, C++. Точность инженера — в каждом кадре интерфейса."
+    />
+    <meta name="theme-color" content="#07090B" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Scarlet — точность инженера в каждом кадре интерфейса" />
+    <meta
+      property="og:description"
+      content="Сайты для клиник, каталоги и сервисы с онлайн-записью. Astro, React, Next.js, GSAP, C++."
+    />
+    <meta property="og:image" content="./og.jpg" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+
+  <body>
+    <!-- ── Приборная рамка: постоянный HUD ───────────────────────────────── -->
+    <div class="hud" aria-hidden="true">
+      <span class="hud__corner hud__corner--tl"></span>
+      <span class="hud__corner hud__corner--tr"></span>
+      <span class="hud__corner hud__corner--bl"></span>
+      <span class="hud__corner hud__corner--br"></span>
+
+      <div class="hud__rail hud__rail--left">
+        <span class="hud__readout" data-hud="cursor">X 0000 · Y 0000</span>
+        <span class="hud__readout" data-hud="mode">СКАН 01/04</span>
+      </div>
+
+      <div class="hud__rail hud__rail--right">
+        <span class="hud__readout" data-hud="section">HERO</span>
+        <span class="hud__readout" data-hud="progress">00.0%</span>
+      </div>
+
+      <div class="hud__status">
+        <span class="hud__pulse"></span>
+        <span data-hud="state">ИНИЦИАЛИЗАЦИЯ</span>
+      </div>
+
+      <canvas class="hud__signal" data-signal></canvas>
+    </div>
+
+    <div class="cursor" data-cursor aria-hidden="true">
+      <span class="cursor__cross"></span>
+      <span class="cursor__label"></span>
+    </div>
+
+    <!-- ── Шапка ────────────────────────────────────────────────────────── -->
+    <header class="topbar">
+      <a class="topbar__mark" href="#top" aria-label="Scarlet — в начало">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+          <path d="M12 0v6M12 18v6M0 12h6M18 12h6" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+        <span>Scarlet</span>
+      </a>
+
+      <nav class="topbar__nav" aria-label="Разделы">
+        <a href="#about">Профиль</a>
+        <a href="#layers">Слои</a>
+        <a href="#works">Работы</a>
+        <a href="#protocol">Протокол</a>
+      </nav>
+
+      <a class="topbar__cta" href="https://t.me/yuinikushimi" target="_blank" rel="noopener">
+        Написать
+      </a>
+    </header>
+
+    <main id="top">
+      <!-- ── Герой ──────────────────────────────────────────────────────── -->
+      <section class="hero" data-section="HERO">
+        <canvas class="hero__field" data-scanfield></canvas>
+        <div class="hero__veil"></div>
+
+        <div class="hero__inner">
+          <p class="eyebrow">
+            <span class="eyebrow__dot"></span>
+            Биомедицинский инженер · разработчик интерфейсов
+          </p>
+
+          <h1 class="hero__title">
+            <span class="hero__line"><span>Точность инженера —</span></span>
+            <span class="hero__line"><span>в каждом <em>кадре</em> интерфейса</span></span>
+          </h1>
+
+          <p class="hero__lead">
+            Собираю продукты, которые считают, объясняют и приводят клиента: сайты услуг для
+            клиник, каталоги, которые владелец правит сам, сервисы с онлайн-записью и заявкой в
+            Telegram. Astro, React, Next.js, GSAP, C++ — и очень много внимания к деталям.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--solid" href="#works">
+              Смотреть работы
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                <path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" />
+              </svg>
+            </a>
+            <a class="btn btn--ghost" href="https://github.com/BruceWayneBats" target="_blank" rel="noopener">
+              GitHub
+            </a>
+          </div>
+
+          <dl class="readout">
+            <div class="readout__cell">
+              <dt>Ниш в ScarletFlow</dt>
+              <dd>07</dd>
+            </div>
+            <div class="readout__cell">
+              <dt>UI-компонентов</dt>
+              <dd>24</dd>
+            </div>
+            <div class="readout__cell">
+              <dt>Товаров в JSON</dt>
+              <dd>17</dd>
+            </div>
+            <div class="readout__cell">
+              <dt>Публичных репо</dt>
+              <dd>04</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero__scroll" aria-hidden="true">
+          <span>ПРОКРУТКА</span>
+          <span class="hero__scroll-line"></span>
+        </div>
+      </section>
+
+      <!-- ── Профиль ────────────────────────────────────────────────────── -->
+      <section class="section section--about" id="about" data-section="ПРОФИЛЬ">
+        <div class="section__head reveal">
+          <span class="section__index">01</span>
+          <h2 class="section__title">Инженер, который<br />дводит деталь до измеримой</h2>
+        </div>
+
+        <div class="about">
+          <div class="about__text reveal">
+            <p class="lede">
+              Меня зовут Scarlet. По образованию я биомедицинский инженер, по работе —
+              разработчик. Это значит, что к интерфейсу я подхожу как к прибору: у него есть
+              допуски, погрешность и цена ошибки.
+            </p>
+            <p>
+              Я делаю продукты, где логика должна выдерживать реального человека: посетителя
+              клиники, который боится заполнить анкету; владельца каталога, который не
+              программист; клиента, который выбирает между двумя одинаковыми прайсами.
+            </p>
+            <p>
+              Начинаю с прототипа в чистом HTML и CSS — чтобы логику можно было потрогать руками.
+              Дальше сборка, адаптив, доступность, анимации и запуск. Сайт живёт на GitHub Pages,
+              шрифты и графика свои, внешних скриптов и трекеров нет.
+            </p>
+          </div>
+
+          <aside class="profile reveal" aria-label="Профиль">
+            <p class="profile__label">ПРОФИЛЬ</p>
+            <dl class="profile__list">
+              <div><dt>Роль</dt><dd>Full-stack, интерфейсы</dd></div>
+              <div><dt>Основа</dt><dd>Биомедицинская инженерия</dd></div>
+              <div><dt>Любимая связка</dt><dd>Astro + GSAP</dd></div>
+              <div><dt>Инструмент</dt><dd>raylib, CMake, C++</dd></div>
+              <div><dt>Принцип</dt><dd>Сначала прототип, потом код</dd></div>
+              <div><dt>Город</dt><dd>Москва, UTC+03:00</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ── Слои ───────────────────────────────────────────────────────── -->
+      <section class="section section--layers" id="layers" data-section="СЛОИ">
+        <div class="section__head reveal">
+          <span class="section__index">02</span>
+          <h2 class="section__title">Четыре слоя,<br />из которых собран продукт</h2>
+        </div>
+
+        <div class="layers">
+          <article class="layer reveal">
+            <span class="layer__index">01</span>
+            <h3 class="layer__title">Интерфейсы и движение</h3>
+            <p class="layer__text">
+              Экраны, которые отвечают за секунды: понятная иерархия, честные состояния,
+              анимация как объяснение, а не как украшение.
+            </p>
+            <ul class="chips">
+              <li>Astro</li>
+              <li>React</li>
+              <li>Next.js</li>
+              <li>GSAP</li>
+              <li>TypeScript</li>
+            </ul>
+          </article>
+
+          <article class="layer reveal">
+            <span class="layer__index">02</span>
+            <h3 class="layer__title">Продукты для клиник</h3>
+            <p class="layer__text">
+              ScarletFlow: сайт услуги с калькулятором, формой аудита и семью нишами. Тексты и
+              цены лежат в конфигах — новую нишу добавляет владелец, а не разработчик.
+            </p>
+            <ul class="chips">
+              <li>Astro</li>
+              <li>Content-driven</li>
+              <li>Формы</li>
+            </ul>
+          </article>
+
+          <article class="layer reveal">
+            <span class="layer__index">03</span>
+            <h3 class="layer__title">Каталоги, которые правит владелец</h3>
+            <p class="layer__text">
+              Driada: 17 товаров и 9 категорий в JSON, админка без программиста, отдельная
+              motion-версия. Каталог живёт рядом с интернетом и не боится правок.
+            </p>
+            <ul class="chips">
+              <li>JSON</li>
+              <li>Astro</li>
+              <li>Next.js</li>
+              <li>Motion</li>
+            </ul>
+          </article>
+
+          <article class="layer reveal">
+            <span class="layer__index">04</span>
+            <h3 class="layer__title">Инженерия и запуск</h3>
+            <p class="layer__text">
+              Сборка, CI на GitHub Pages, домен, HTTPS. Плюс C++ и CMake там, где нужен
+              настоящий низкий уровень. Проверки контраста, веса страниц и внешних ресурсов.
+            </p>
+            <ul class="chips">
+              <li>C++</li>
+              <li>CMake</li>
+              <li>raylib</li>
+              <li>GitHub Actions</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ── Работы ─────────────────────────────────────────────────────── -->
+      <section class="section section--works" id="works" data-section="РАБОТЫ">
+        <div class="works__intro reveal">
+          <span class="section__index">03</span>
+          <h2 class="section__title">Что уже работает</h2>
+          <p class="section__note">
+            Каждая карточка — живой сайт. Наведите, чтобы увидеть срез.
+          </p>
+        </div>
+
+        <div class="works__viewport">
+          <div class="works__track" data-works-track>
+            <article class="work">
+              <a
+                class="work__shot"
+                href="https://brucewaynebats.github.io/scarletflowdemo/"
+                target="_blank"
+                rel="noopener"
+              >
+                <img src="shots/scarletflow.png" alt="Первый экран сайта ScarletFlow для клиник" loading="lazy" />
+                <span class="work__scan"></span>
+              </a>
+              <div class="work__body">
+                <span class="work__index">01 / 07</span>
+                <h3 class="work__title">ScarletFlow</h3>
+                <p class="work__niche">Сайт продукта для клиник</p>
+                <p class="work__text">
+                  Калькулятор, форма аудита, семь ниш и админка без программиста. Контент
+                  вынесен в конфиги, публикуется автоматически.
+                </p>
+                <ul class="chips"><li>Astro</li><li>TypeScript</li><li>GitHub Pages</li></ul>
+              </div>
+            </article>
+
+            <article class="work">
+              <a
+                class="work__shot"
+                href="https://brucewaynebats.github.io/driada-demo-motion/"
+                target="_blank"
+                rel="noopener"
+              >
+                <img src="shots/driada.webp" alt="Каталог деревообработки Driada" loading="lazy" />
+                <span class="work__scan"></span>
+              </a>
+              <div class="work__body">
+                <span class="work__index">02 / 07</span>
+                <h3 class="work__title">Driada Motion</h3>
+                <p class="work__niche">Каталог деревообработки</p>
+                <p class="work__text">
+                  JSON-каталог, админка и motion-версия на Next.js. Сайт, который владелец
+                  правит сам, без заявки на каждый прайс.
+                </p>
+                <ul class="chips"><li>Next.js</li><li>JSON</li><li>Motion</li></ul>
+              </div>
+            </article>
+
+            <article class="work">
+              <a
+                class="work__shot"
+                href="https://brucewaynebats.github.io/portfolio/remont/"
+                target="_blank"
+                rel="noopener"
+              >
+                <img src="shots/remont.webp" alt="Демо сайта для ремонта и отделки" loading="lazy" />
+                <span class="work__scan"></span>
+              </a>
+              <div class="work__body">
+                <span class="work__index">03 / 07</span>
+                <h3 class="work__title">Смета за 10 секунд</h3>
+                <p class="work__niche">Ремонт и отделка</p>
+                <p class="work__text">
+                  Калькулятор по площади, разбивка цены и заявка на замер — вместо звонка,
+                  который не доходит.
+                </p>
+                <ul class="chips"><li>React</li><li>Vite</li><li>Telegram</li></ul>
+              </div>
+            </article>
+
+            <article class="work">
+              <a
+                class="work__shot"
+                href="https://brucewaynebats.github.io/portfolio/barber/"
+                target="_blank"
+                rel="noopener"
+              >
+                <img src="shots/barber.webp" alt="Демо сайта барбершопа с онлайн-записью" loading="lazy" />
+                <span class="work__scan"></span>
+              </a>
+              <div class="work__body">
+                <span class="work__index">04 / 07</span>
+                <h3 class="work__title">Свободные окна видно сразу</h3>
+                <p class="work__niche">Барбершоп</p>
+                <p class="work__text">
+                  Выбор мастера, слоты по длительности и ближайшее окно по любому мастеру.
+                  Запись занимает один тап.
+                </p>
+                <ul class="chips"><li>React</li><li>Слоты</li><li>Telegram</li></ul>
+              </div>
+            </article>
+
+            <article class="work">
+              <a
+                class="work__shot"
+                href="https://brucewaynebats.github.io/portfolio/glamping/"
+                target="_blank"
+                rel="noopener"
+              >
+                <img src="shots/glamping.webp" alt="Демо сайта глэмпинга с календарём дат" loading="lazy" />
+                <span class="work__scan"></span>
+              </a>
+              <div class="work__body">
+                <span class="work__index">05 / 07</span>
+                <h3 class="work__title">Цена считается по датам</h3>
+                <p class="work__niche">Глэмпинг</p>
+                <p class="work__text">
+                  Календарь свободных дат, выходные дороже, баня и завтраки считаются дополнением.
+                </p>
+                <ul class="chips"><li>React</li><li>Календарь</li><li>Telegram</li></ul>
+              </div>
+            </article>
+
+            <article class="work">
+              <a
+                class="work__shot"
+                href="https://brucewaynebats.github.io/portfolio/shop/"
+                target="_blank"
+                rel="noopener"
+              >
+                <img src="shots/shop.webp" alt="Демо магазина растений с корзиной" loading="lazy" />
+                <span class="work__scan"></span>
+              </a>
+              <div class="work__body">
+                <span class="work__index">06 / 07</span>
+                <h3 class="work__title">Корзина без регистрации</h3>
+                <p class="work__niche">Магазин растений</p>
+                <p class="work__text">
+                  Фильтры, поиск, корзина, которая переживает перезагрузку, и доставка от суммы
+                  заказа.
+                </p>
+                <ul class="chips"><li>React</li><li>Корзина</li><li>Telegram</li></ul>
+              </div>
+            </article>
+
+            <article class="work work--note">
+              <div class="work__body">
+                <span class="work__index">07 / 07</span>
+                <h3 class="work__title">Ещё в репозиториях</h3>
+                <p class="work__niche">C++ и внутренние продукты</p>
+                <p class="work__text">
+                  <a href="https://github.com/BruceWayneBats/firstProject" target="_blank" rel="noopener">firstProject</a>
+                  — первое окно на raylib и CMake: начало, с которого всё выросло. А также
+                  закрытые проекты: AI-администратор для стоматологических клиник и
+                  инструменты для лидогенерации.
+                </p>
+                <ul class="chips"><li>C++</li><li>CMake</li><li>raylib</li></ul>
+              </div>
+            </article>
+          </div>
+
+          <div class="works__progress" aria-hidden="true">
+            <span data-works-progress></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Стек ───────────────────────────────────────────────────────── -->
+      <section class="section section--stack" id="stack" data-section="СТЕК">
+        <div class="section__head reveal">
+          <span class="section__index">04</span>
+          <h2 class="section__title">Инструменты</h2>
+          <p class="section__note">
+            Стек — не список гордости, а рабочий набор: всё, что здесь есть, использовано в
+            проектах выше.
+          </p>
+        </div>
+
+        <div class="stack__rows">
+          <div class="stack__row" aria-hidden="true">
+            <div class="stack__marquee">
+              <span>Astro</span><span>React</span><span>Next.js</span><span>TypeScript</span
+              ><span>GSAP</span><span>ScrollTrigger</span><span>Vite</span><span>JSON</span
+              ><span>C++</span><span>CMake</span><span>raylib</span><span>GitHub Actions</span>
+            </div>
+            <div class="stack__marquee">
+              <span>Astro</span><span>React</span><span>Next.js</span><span>TypeScript</span
+              ><span>GSAP</span><span>ScrollTrigger</span><span>Vite</span><span>JSON</span
+              ><span>C++</span><span>CMake</span><span>raylib</span><span>GitHub Actions</span>
+            </div>
+          </div>
+          <div class="stack__row stack__row--reverse" aria-hidden="true">
+            <div class="stack__marquee">
+              <span>Доступность</span><span>Контраст</span><span>Вес страницы</span
+              ><span>Свои шрифты</span><span>Без трекеров</span><span>Проверки сборки</span
+              ><span>Скоринг Lighthouse</span><span>Адаптив</span>
+            </div>
+            <div class="stack__marquee">
+              <span>Доступность</span><span>Контраст</span><span>Вес страницы</span
+              ><span>Свои шрифты</span><span>Без трекеров</span><span>Проверки сборки</span
+              ><span>Скоринг Lighthouse</span><span>Адаптив</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Протокол ───────────────────────────────────────────────────── -->
+      <section class="section section--protocol" id="protocol" data-section="ПРОТОКОЛ">
+        <div class="section__head reveal">
+          <span class="section__index">05</span>
+          <h2 class="section__title">Протокол работы</h2>
+          <p class="section__note">
+            Один и тот же порядок шагов в каждом проекте — от первого разговора до поддержки.
+          </p>
+        </div>
+
+        <ol class="protocol">
+          <li class="protocol__step reveal">
+            <span class="protocol__num">01</span>
+            <h3>Диагностика</h3>
+            <p>
+              Кто пользователь, что он должен сделать за десять секунд и где сейчас теряется.
+              Иногда после этого разговора половина задачи отпадает сама.
+            </p>
+          </li>
+          <li class="protocol__step reveal">
+            <span class="protocol__num">02</span>
+            <h3>Прототип</h3>
+            <p>
+              Чистые HTML и CSS без сборки. Логику можно потрогать руками, спор идёт о
+              поведении, а не о вёрстке.
+            </p>
+          </li>
+          <li class="protocol__step reveal">
+            <span class="protocol__num">03</span>
+            <h3>Сборка</h3>
+            <p>
+              Код, адаптив, доступность, анимации, состояния форм и пустых списков. Проверки
+              контраста, веса страниц и внешних ресурсов — до деплоя.
+            </p>
+          </li>
+          <li class="protocol__step reveal">
+            <span class="protocol__num">04</span>
+            <h3>Запуск и поддержка</h3>
+            <p>
+              Домен, HTTPS, GitHub Pages и CI. Дальше — заявки, метрики и правки: сайт
+              остаётся рабочим инструментом, а не визиткой.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ── Живой срез GitHub ──────────────────────────────────────────── -->
+      <section class="section section--feed" id="feed" data-section="GITHUB">
+        <div class="feed__head reveal">
+          <div class="feed__headmain">
+            <span class="section__index">06</span>
+            <h2 class="section__title">Живой срез репозиториев</h2>
+          </div>
+          <p class="section__note">
+            Данные подгружаются с GitHub прямо в браузере — без кэша и без правок вручную.
+          </p>
+        </div>
+
+        <div class="feed reveal">
+          <div class="feed__bar">
+            <span class="feed__dot"></span>
+            <span data-feed="status">ПОДКЛЮЧЕНИЕ К API.GITHUB.COM</span>
+            <span class="feed__spacer"></span>
+            <a href="https://github.com/BruceWayneBats?tab=repositories" target="_blank" rel="noopener">
+              все репозитории ↗
+            </a>
+          </div>
+          <ul class="feed__list" data-feed="list">
+            <li class="feed__row feed__row--skeleton"><span></span><span></span><span></span></li>
+            <li class="feed__row feed__row--skeleton"><span></span><span></span><span></span></li>
+            <li class="feed__row feed__row--skeleton"><span></span><span></span><span></span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ── Контакты ───────────────────────────────────────────────────── -->
+      <section class="section section--contact" id="contact" data-section="КОНТАКТЫ">
+        <div class="contact">
+          <p class="eyebrow reveal">
+            <span class="eyebrow__dot"></span>
+            Есть задача, которую видно в интерфейсе?
+          </p>
+          <h2 class="contact__title reveal">Соберём ваш<br />продукт</h2>
+          <p class="contact__lead reveal">
+            Расскажите, что должен делать клиент на вашем сайте. Отвечу в Telegram, задам
+            несколько вопросов и предложу план — без длинных созвонов на старте.
+          </p>
+
+          <div class="contact__actions reveal">
+            <a class="btn btn--solid btn--lg" href="https://t.me/yuinikushimi" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path
+                  d="M21.9 4.3 18.6 19.4c-.2 1.1-.9 1.4-1.8.9l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.3-.1-.5-.6-.2L6.3 12.5 1.4 11c-1.1-.3-1.1-1 .2-1.5l19-7.3c.9-.3 1.7.2 1.3 2.1Z"
+                  fill="currentColor"
+                />
+              </svg>
+              @yuinikushimi
+            </a>
+            <a class="btn btn--ghost btn--lg" href="tel:+79393820977">+7 939 382-09-77</a>
+            <a class="btn btn--ghost btn--lg" href="https://github.com/BruceWayneBats" target="_blank" rel="noopener">
+              GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__row">
+        <span>© 2026 Scarlet</span>
+        <span class="footer__sep">/</span>
+        <span>Собрано в коде: Vite, TypeScript, GSAP, canvas</span>
+      </div>
+      <div class="footer__row">
+        <span>Без трекеров и внешних скриптов</span>
+        <span class="footer__sep">/</span>
+        <span>Шрифты и графика свои</span>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
