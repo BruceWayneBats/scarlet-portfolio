@@ -11,7 +11,7 @@ import './style.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-import { initScanField } from './lib/scanfield';
+import { initSakura } from './lib/sakura';
 import { initSignal } from './lib/signal';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -26,7 +26,7 @@ const $$ = <T extends Element = HTMLElement>(selector: string): T[] =>
 /* ── Приборные модули ───────────────────────────────────────────────── */
 
 const scanCanvas = $<HTMLCanvasElement>('[data-scanfield]');
-if (scanCanvas) initScanField(scanCanvas);
+if (scanCanvas) initSakura(scanCanvas);
 
 const signalCanvas = $<HTMLCanvasElement>('[data-signal]');
 if (signalCanvas) initSignal(signalCanvas);

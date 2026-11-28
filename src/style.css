@@ -1193,11 +1193,39 @@ main {
   }
 
   .readout {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
+  /* На телефоне: сакура сверху, текст под ней */
   .hero {
-    padding-top: 6rem;
+    align-items: flex-end;
+    padding-top: 21.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .hero__veil {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(7, 9, 11, 0.22) 0%,
+        rgba(7, 9, 11, 0.04) 18%,
+        rgba(7, 9, 11, 0.55) 34%,
+        rgba(7, 9, 11, 0.9) 44%,
+        var(--void) 60%
+      ),
+      radial-gradient(130% 55% at 50% 108%, rgba(7, 9, 11, 0.92), transparent 62%);
+  }
+
+  .hero__title {
+    font-size: clamp(1.95rem, 1rem + 6.2vw, 3.2rem);
+  }
+
+  .hero__lead {
+    margin-top: 1.4rem;
+  }
+
+  .hero__actions {
+    margin-top: 1.8rem;
   }
 
   .hero__scroll {
@@ -1213,6 +1241,24 @@ main {
   .profile__list > div {
     grid-template-columns: 1fr;
     gap: 0.2rem;
+  }
+
+  /* Счётчики в одну колонку — пустой четвёртый квадрат не появляется */
+  .readout {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+  }
+
+  .readout__cell {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0.9rem;
+  }
+
+  .readout dt {
+    margin-bottom: 0;
   }
 }
 
